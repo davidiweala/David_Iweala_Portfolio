@@ -1,38 +1,28 @@
-import type { Metadata } from "next";
-import { Poppins, Rubik } from "next/font/google";
-// @ts-ignore
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
-import { cn } from "@/lib/utils";
-import Navbar from "@/components/Navbar";
+import Script from "next/script";
+import Header from "@/components/v2/Header";
 import { portfolioConfig } from "@/config/portfolio.config";
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-poppins",
-});
-const rubik = Rubik({
-  subsets: ["latin"],
-  weight: "600",
-  variable: "--font-rubik",
-});
+export const viewport: Viewport = {
+  themeColor: "#020617",
+};
 
 export const metadata: Metadata = {
-  verification: {
-    google: "7eX_PguUotnmmDfqfJVQIVpiB6b6DVUhhPpgb-JOyzE",
-  },
   metadataBase: new URL(portfolioConfig.seo.url),
   title: {
-    default: portfolioConfig.name,
-    template: `%s - ${portfolioConfig.title}`,
+    default: `${portfolioConfig.name} | ${portfolioConfig.title}`,
+    template: `%s | ${portfolioConfig.name}`,
   },
   description: portfolioConfig.description,
-
-  // added new keywords for seo
   keywords: portfolioConfig.seo.keywords,
   authors: portfolioConfig.seo.authors,
   creator: portfolioConfig.name,
-
+  verification: {
+    google: portfolioConfig.seo.google,
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -47,40 +37,29 @@ export const metadata: Metadata = {
     title: portfolioConfig.name,
     description: portfolioConfig.description,
     images: [`${portfolioConfig.seo.url}/og-image.png`],
-    creator: portfolioConfig.seo.instagramHandle,
+    creator: portfolioConfig.seo.twitterHandle,
   },
   icons: {
     icon: "/favicon.ico",
   },
-
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
-      <meta name="google-site-verification" content="7eX_PguUotnmmDfqfJVQIVpiB6b6DVUhhPpgb-JOyzE" />
-      <body
-        suppressHydrationWarning
-        className={cn(
-          "bg-gradient-to-b from-slate-900 to-slate-950",
-          poppins.variable,
-          rubik.variable
-        )}
-      >
-        <main
-          className={cn(
-            "flex flex-col lg:flex-row relative break-words min-h-screen items-center justify-between",
-            "pt-32 lg:pt-20 pb-4 px-4 sm:px-8 md:px-16 lg:px-40"
-          )}
-        >
-          {/* NAVBAR ->  */}
-          <Navbar />
-          {children}
-        </main>
+    <html lang="en" suppressHydrationWarning>
+      <body suppressHydrationWarning>
+        {/* Light is the default; apply a saved dark choice before hydration. */}
+        {/* eslint-disable-next-line @next/next/no-before-interactive-script-outside-document -- valid in the App Router root layout */}
+        <Script
+          id="theme-init"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}",
+          }}
+        />
+        <Header />
+        <main>{children}</main>
       </body>
     </html>
   );
