@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { Coffee } from "lucide-react";
 import { portfolioConfig } from "@/config/portfolio.config";
 import ThemeToggle from "./ThemeToggle";
 
@@ -55,6 +56,16 @@ export default function Header() {
         </nav>
         <div className="flex items-center gap-3">
           <ThemeToggle />
+          <a
+            href={portfolioConfig.support.link}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={portfolioConfig.support.title}
+            className="inline-flex items-center gap-1.5 rounded-full bg-blue-700 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-blue-600 sm:px-4"
+          >
+            <Coffee className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="hidden sm:inline">Buy me a coffee</span>
+          </a>
           <a
             href={portfolioConfig.resume}
             target="_blank"
